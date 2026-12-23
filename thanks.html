@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Дякую! | Ірина Рязанова</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="thank-you-page">
+      <div class="thank-you-card">
+        <p class="eyebrow">ІРИНА РЯЗАНОВА</p>
+        <h1>Дякую! Анкету отримано.</h1>
+        <p id="thank-you-message">
+          Ми зв’яжемося з вами найближчим часом, щоб узгодити час безоплатної
+          консультації на 30 хвилин.
+        </p>
+        <div class="actions">
+          <a class="btn button-gold" href="index.html">Повернутися на сайт </a>
+          <a
+            class="btn btn-outline"
+            href="https://www.instagram.com/irina_ryazanovaaa/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Instagram</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+
+      if (params.get("type") === "session") {
+        document.getElementById("thank-you-message").textContent =
+          "Ірина ознайомиться з вашим запитом і зв'яжеться з вами, щоб узгодити час індивідуальної сесії.";
+      }
+    </script>
+  </body>
+</html>
