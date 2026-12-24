@@ -618,27 +618,37 @@ h3 em {
   grid-template-columns: 0.85fr 1.15fr;
   gap: 90px;
   align-items: center;
+  padding-bottom: 0;
 }
 .about-photo {
   margin: 0;
   position: relative;
-  background: #d7d1c7;
-  padding: 0 20px 20px 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  isolation: isolate;
 }
+
 .about-photo img {
+  display: block;
   width: 100%;
-  height: 570px;
+  height: 650px;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: center 18%;
 }
+
 .about-photo figcaption {
   position: absolute;
   bottom: 0;
+  left: 0;
   right: 0;
-  background: var(--paper);
-  padding: 14px 0 0 18px;
-  font: italic 18px var(--serif);
-  color: var(--gold);
+  padding: 35px 24px 18px;
+  background: linear-gradient(to top, rgba(24, 21, 18, 0.85), transparent);
+  color: #d8bd91;
+  font: italic 19px var(--serif);
+  letter-spacing: 0.06em;
+  z-index: 3;
 }
 .about-copy h2 {
   margin-bottom: 25px;
@@ -648,6 +658,30 @@ h3 em {
   line-height: 1.9;
   color: #686259;
   max-width: 600px;
+}
+.credentials-showcase {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  margin: 28px 0 18px;
+}
+
+.credentials-certificate {
+  display: block;
+  width: 42%;
+  max-width: 360px;
+  height: auto;
+  object-fit: contain;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.credentials-showcase .credentials {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
 }
 .credentials {
   display: flex;
@@ -7030,9 +7064,25 @@ body {
   background: transparent !important;
   padding: 0 !important;
 }
-.about-photo img {
-  display: block;
-  background: transparent !important;
+@media (min-width: 761px) {
+  .about-photo {
+    overflow: visible !important;
+    height: 720px !important;
+  }
+
+  .about-photo img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    transform: scale(1.35) !important;
+    transform-origin: center bottom !important;
+    translate: 0 180px !important;
+    filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.3))
+      drop-shadow(0 0 55px rgba(190, 157, 105, 0.35));
+  }
 }
 .about-photo figcaption {
   background: transparent !important;
@@ -13990,6 +14040,10 @@ body > .sticky-actions .sticky-action-primary {
 .consultation-video {
   overflow: hidden;
   padding: 0;
+  width: 100% !important;
+  max-width: 360px !important;
+  flex: 0 0 auto !important;
+  margin: 0 auto;
 }
 .consultation-video video {
   display: block;
@@ -14338,7 +14392,7 @@ body > .sticky-actions .sticky-action-primary {
 @media (min-width: 761px) {
   .consultation-banner {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 290px) !important;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 500px) !important;
     align-items: stretch !important;
     column-gap: 28px !important;
   }
@@ -14348,7 +14402,7 @@ body > .sticky-actions .sticky-action-primary {
   .consultation-video {
     box-sizing: border-box !important;
     width: 100% !important;
-    max-width: 290px !important;
+    max-width: 600px !important;
     min-width: 0 !important;
     height: auto !important;
     aspect-ratio: 16 / 9 !important;
@@ -14836,7 +14890,8 @@ body > .sticky-actions .sticky-action-primary {
   padding-bottom: 34px;
 }
 .wheel-testimonials-trigger {
-  width: min(100%, 520px);
+  width: 100%;
+  max-width: none;
   min-height: 62px;
   padding: 15px 22px;
   border: 1px solid rgba(177, 139, 79, 0.38);
@@ -15118,28 +15173,23 @@ body > .sticky-actions .sticky-action-primary {
 }
 
 /* =========================================
-НОВІ ВІДГУКИ — КОМПАКТНІ КАРТКИ
-========================================= */
+   НОВІ ВІДГУКИ — КОМПАКТНІ КАРТКИ
+   ========================================= */
 
 #lightbox-modal img.testimonial-proof-image[src*="review-new-01"],
-#lightbox-modal img.testimonial-proof-image[src*="review-new-02"] {
+#lightbox-modal img.testimonial-proof-image[src*="review-new-02"],
+#lightbox-modal img.testimonial-proof-image[src*="відгук4"] {
   display: block !important;
-
   width: 100% !important;
   max-width: 560px !important;
-
   height: auto !important;
   max-height: 75vh !important;
-
   object-fit: contain !important;
   object-position: center center !important;
-
   margin: 0 auto 18px !important;
   padding: 0 !important;
-
   border: 2px solid #c5a46d !important;
   border-radius: 10px !important;
-
   box-sizing: border-box !important;
 }
 
@@ -15147,13 +15197,321 @@ body > .sticky-actions .sticky-action-primary {
 
 @media (max-width: 760px) {
   #lightbox-modal img.testimonial-proof-image[src*="review-new-01"],
-  #lightbox-modal img.testimonial-proof-image[src*="review-new-02"] {
+  #lightbox-modal img.testimonial-proof-image[src*="review-new-02"],
+  #lightbox-modal img.testimonial-proof-image[src*="відгук4"] {
     width: 100% !important;
     max-width: 100% !important;
     height: auto !important;
     max-height: 75vh !important;
-
     object-fit: contain !important;
     margin: 0 auto 18px !important;
   }
+}
+.wheel-testimonials.section-wrap {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin: 0 !important;
+  padding: 18px 0 !important;
+  background: #eee7dc;
+  overflow: hidden;
+}
+
+.wheel-testimonials.section-wrap::before,
+.wheel-testimonials.section-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #b28b55;
+  pointer-events: none;
+}
+
+.wheel-testimonials.section-wrap::before {
+  top: 8px;
+}
+
+.wheel-testimonials.section-wrap::after {
+  bottom: 8px;
+}
+/* PREMIUM TESTIMONIALS MARQUEE */
+
+.wheel-testimonials-trigger {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100px !important;
+  padding: 0 !important;
+  display: flex !important;
+  overflow: hidden !important;
+  justify-content: flex-start !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #eee7dc !important;
+  color: #292622 !important;
+  box-shadow: 0 0 22px rgba(177, 139, 79, 0.12);
+  cursor: pointer !important;
+}
+
+.testimonials-marquee {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.testimonials-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: testimonialsRun 24s linear infinite;
+}
+
+.testimonials-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 42px;
+  padding-right: 42px;
+  font-size: clamp(20px, 2.4vw, 34px);
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  color: #292622;
+}
+
+.testimonials-marquee-group span:nth-child(even) {
+  color: #b28b55;
+}
+.testimonials-marquee-group span:nth-child(odd) {
+  color: #292622 !important;
+}
+
+@keyframes testimonialsRun {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wheel-testimonials-trigger:hover {
+  background: #302922 !important;
+  box-shadow: 0 0 28px rgba(177, 139, 79, 0.25);
+}
+.wheel-testimonials-trigger:hover
+  .testimonials-marquee-group
+  span:nth-child(odd) {
+  color: #ffffff !important;
+}
+
+.wheel-testimonials-trigger:hover
+  .testimonials-marquee-group
+  span:nth-child(even) {
+  color: #b28b55 !important;
+}
+
+@media (max-width: 760px) {
+  .testimonials-marquee-group {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.025em !important;
+    gap: 20px !important;
+    padding-right: 20px !important;
+    color: #292622 !important;
+  }
+
+  .testimonials-marquee-group {
+    font-size: 19px;
+    gap: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials-marquee-track {
+    animation: none;
+  }
+}
+@media (min-width: 761px) {
+  .about-photo-caption {
+    position: absolute;
+    z-index: 5;
+    left: 5%;
+    bottom: 35px;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    color: #f4eee5;
+  }
+
+  .about-caption-line {
+    display: block;
+    width: 55px;
+    height: 2px;
+    background: #b99a67;
+    flex-shrink: 0;
+  }
+
+  .about-caption-name {
+    color: #c4a16c;
+    font-family: inherit;
+    font-size: 21px;
+    letter-spacing: 4px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .about-caption-role {
+    margin-top: 8px;
+    color: #f4eee5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 761px) {
+  #about {
+    padding-top: 15px !important;
+    padding-bottom: 10px !important;
+  }
+}
+@media (min-width: 761px) {
+  .credentials-heading {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    margin: 30px 0 20px;
+    color: #f4eee5;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    white-space: nowrap;
+  }
+
+  .credentials-heading i {
+    display: block;
+    flex: 1;
+    height: 1px;
+    background: rgba(185, 154, 103, 0.75);
+  }
+}
+@media (max-width: 760px) {
+  #about {
+    background-color: #171717 !important;
+    background-image: none !important;
+    padding: 30px 0 25px !important;
+  }
+
+  #about .about-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  #about .about-photo {
+    position: relative !important;
+    width: 100% !important;
+    height: 440px !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  #about .about-photo img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    transform: none !important;
+    translate: none !important;
+    filter: none !important;
+  }
+}
+@media (max-width: 760px) {
+  #about .about-photo {
+    display: none !important;
+  }
+}
+/* MOBILE — оформлення заголовка професійної кваліфікації */
+@media (max-width: 760px) {
+  #about .credentials-heading {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    margin: 28px 0 20px !important;
+  }
+
+  #about .credentials-heading span {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    font-weight: 500 !important;
+    letter-spacing: 2px !important;
+    color: #c5a477 !important;
+    white-space: nowrap !important;
+  }
+
+  #about .credentials-heading i {
+    display: block !important;
+    flex: 1 !important;
+    height: 1px !important;
+    background: rgba(197, 164, 119, 0.65) !important;
+  }
+}
+/* MOBILE — текст блоку «Про Ірину» */
+@media (max-width: 760px) {
+  #about .about-copy > p {
+    font-size: 15px !important;
+    line-height: 1.75 !important;
+    margin-bottom: 18px !important;
+  }
+}
+.project-card a {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  gap: 7px !important;
+  width: max-content !important;
+}
+
+.instagram-link-icon {
+  display: block !important;
+  width: 17px !important;
+  height: 17px !important;
+  flex: 0 0 17px !important;
+  margin: 0 !important;
+}
+.project-link,
+.project-card a {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+}
+
+.instagram-link-icon {
+  width: 20px !important;
+  height: 20px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+.instagram-project-link,
+.instagram-project-link span,
+.instagram-project-link .instagram-link-icon {
+  color: #c5a46d !important;
+}
+
+.instagram-project-link {
+  border-bottom-color: #c5a46d !important;
 }
