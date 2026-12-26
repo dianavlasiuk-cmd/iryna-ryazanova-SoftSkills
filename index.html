@@ -84,7 +84,7 @@
         <a href="#work">Формати роботи</a><a href="#method">Колесо ефективності</a
         ><a href="#about">Про Ірину</a><a href="#experience">Досвід</a
         ><a href="#projects">Проєкти</a
-        ><a class="nav-cta" href="#consultation">Безоплатна консультація</a>
+        ><a class="nav-cta" href="#contact-form">Безоплатна консультація</a>
       </nav>
     </header>
     <main id="main">
@@ -99,27 +99,19 @@
           </h1>
 
           <p class="hero-description">
-            Мотивація — це чарівний пендель, який допомагає не просто мріяти, а
-            діяти.
+            Мотивація — це чарівний пендель.
           </p>
 
           <p class="hero-subdescription">
-            Давай поговоримо. Можливо, саме ця розмова стане твоїм першим кроком
-            до того, чого ти насправді хочеш.
+            Давай поговоримо. Можливо, саме ця розмова стане твоїм першим кроком.
+           Індивідуальний коучинг для жінок та власників бізнесу.
           </p>
 
           <div class="actions">
-            <a class="btn btn-gold" href="#consultation">
+            <a class="btn btn-gold" href="#contact-form">
               Безоплатна консультація · 30 хв
             </a>
 
-            <a
-              class="btn btn-session-outline"
-              href="#session-form"
-              data-session
-            >
-              Анкета на сесію
-            </a>
           </div>
 
           <a class="text-link" href="#work">
@@ -353,7 +345,7 @@
             <a
               class="service-card"
               data-topic="Індивідуальні коуч-сесії для жінок"
-              href="#consultation"
+              href="#contact-form"
               ><span class="service-no">01 <i>—</i></span>
               <div class="service-info">
                 <h3>Індивідуальні сесії<br /><em>для жінок</em></h3>
@@ -371,7 +363,7 @@
             <a
               class="service-card"
               data-topic="Робота з власником бізнесу або керівником"
-              href="#consultation"
+              href="#contact-form"
               ><span class="service-no">02 <i>—</i></span>
               <div class="service-info">
                 <h3>Власникам бізнесу<br /><em>та керівникам</em></h3>
@@ -389,7 +381,7 @@
             <a
               class="service-card"
               data-topic="Командний тренінг"
-              href="#consultation"
+              href="#contact-form"
               ><span class="service-no">03 <i>—</i></span>
               <div class="service-info">
                 <h3>Командні<br /><em>тренінги</em></h3>
@@ -414,7 +406,7 @@
             <a
               class="service-card"
               data-topic="Мотиваційні виступи та лекції"
-              href="#consultation"
+              href="#contact-form"
               ><span class="service-no">04 <i>—</i></span>
               <div class="service-info">
                 <h3>Мотиваційні<br /><em>виступи й лекції</em></h3>
@@ -993,14 +985,14 @@ class="instagram-project-link">
                 <small>АНКЕТА · ПЕРШИЙ КРОК</small>
                 <h3>Розкажіть трохи про себе</h3>
               </div>
-              <label for="name">Як до вас звертатися? </label
+              <label for="name">Ваше ім'я? </label
               ><input
                 autocomplete="name"
                 id="name"
                 name="name"
                 placeholder="Ваше ім’я"
               />
-              <label for="contact-method">Телефон</label>
+              <label for="contact-method">Телефон, Telegram або Instagram</label>
               <input
                 autocomplete="email"
                 id="contact-method"
@@ -1010,28 +1002,21 @@ class="instagram-project-link">
               <label for="topic">Який формат вас цікавить? </label
               ><select id="topic" name="topic" required="">
                 <option value="">Оберіть формат</option>
+                 <option>Поки не визначився / визначилась</option>
                 <option>Індивідуальні коуч-сесії для жінок</option>
                 <option>Робота з власником бізнесу або керівником</option>
                 <option>Командний тренінг</option>
                 <option>Мотиваційні виступи та лекції</option>
-                <option>Поки не визначився / визначилась</option>
               </select>
               <label for="situation"
-                >Напишіть кілька слів про себе або ситуацію, у якій хотілося б
-                розібратися.</label
+                >Що хочете обговорити?</label
               ><textarea
                 id="situation"
                 name="priority"
                 placeholder="За бажанням"
                 rows="2"
               ></textarea>
-              <label for="goal">Якого результату ви хотіли б досягти?</label>
-              <textarea
-                id="goal"
-                name="goal"
-                placeholder="Опишіть бажаний результат"
-                rows="2"
-              ></textarea>
+             
               <label class="consent" for="consent"
                 ><input
                   id="consent"
@@ -1039,9 +1024,8 @@ class="instagram-project-link">
                   value="yes"
                   required
                   type="checkbox"
-                /><span
-                  >Погоджуюся передати ці дані Ірині Рязановій для зв’язку щодо
-                  консультації. *</span
+              /><span style="font-size: 10px !important; line-height: 1.4 !important;"
+                  >Погоджуюся на обробку даних для зв'язку. *</span
                 ></label
               >
               <input
@@ -1056,6 +1040,25 @@ class="instagram-project-link">
                 Надіслати анкету
               </button>
             </form>
+            <div class="contact-social-mobile" aria-label="Соціальні мережі Ірини та її проєктів">
+                <a class="social-row" data-place="Telegram · контакти" href="https://t.me/Iryna_ryazanova" rel="noopener" target="_blank">
+                  <svg class="social-icon telegram-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.7 18.3 20c-.24 1.15-.88 1.43-1.78.9l-4.9-3.62-2.37 2.28c-.26.26-.48.48-.98.48l.35-4.98 9.07-8.2c.39-.35-.08-.55-.6-.2L5.88 13.8 1.1 12.3c-1.04-.32-1.06-1.04.22-1.55L20 3.58c.86-.31 1.62.2 1.5.12Z"/></svg>
+                  <span>Telegram</span><b>@Iryna_ryazanova</b><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+                </a>
+                <a class="social-row" href="https://www.instagram.com/irina_ryazanovaaa/" rel="noopener" target="_blank">
+                  <svg class="social-icon instagram-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.6" cy="6.6" r="1"/></svg>
+                  <span>Instagram</span><b>@irina_ryazanovaaa</b><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+                </a>
+                <a class="social-row" href="https://www.instagram.com/ryazanova_colorbar/" rel="noopener" target="_blank">
+                  <svg class="social-icon instagram-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.6" cy="6.6" r="1"/></svg>
+                  <span>RYAZANOVA COLOR BAR</span><b>@ryazanova_colorbar</b><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+                </a>
+                <a class="social-row" href="https://www.instagram.com/ryazanova_school/" rel="noopener" target="_blank">
+                  <svg class="social-icon instagram-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.6" cy="6.6" r="1"/></svg>
+                  <span>RYAZANOVA SCHOOL</span><b>@ryazanova_school</b><svg class="social-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1070,11 +1073,7 @@ class="instagram-project-link">
       ><small>© <span id="year"></span> Ірина Рязанова</small>
     </footer>
     <nav class="sticky-actions" aria-label="Швидкі дії">
-      <a class="sticky-action" href="#contact-form"
-        ><svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 5.5h16v13H4zM8 9h8M8 13h6" /></svg
-        ><span>Заповнити анкету</span></a
-      >
+ 
       <a
         class="sticky-action"
         data-place="Написати Ірині · нижня панель"
@@ -1087,7 +1086,7 @@ class="instagram-project-link">
           /></svg
         ><span>Написати Ірині</span></a
       >
-      <a class="sticky-action sticky-action-primary" href="#consultation"
+      <a class="sticky-action sticky-action-primary" href="#contact-form"
         ><svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="4" y="4" width="16" height="16" rx="1" />
           <path d="M8 8h8M8 12h8M8 16h5" /></svg
@@ -1156,92 +1155,6 @@ class="instagram-project-link">
         Ваш браузер не підтримує відео.
       </video>
     </div>
-    <div
-      class="modal session-modal"
-      id="session-form-modal"
-      hidden
-      aria-hidden="true"
-    >
-      <div class="session-modal-card">
-        <button
-          type="button"
-          class="modal-close"
-          data-close
-          aria-label="Закрити"
-        >
-          ×
-        </button>
-        <p class="eyebrow">ІНДИВІДУАЛЬНА РОБОТА</p>
-
-        <h2 id="session-form-title">Анкета на сесію</h2>
-
-        <p class="session-modal-intro">
-          Розкажіть трохи про себе та свій запит.
-        </p>
-        <form id="session-form">
-          <label>
-            1. Ваше ім’я
-            <input
-              type="text"
-              name="name"
-              placeholder="Як до вас звертатися?"
-              required
-            />
-          </label>
-
-          <label>
-            2. Контакт для зв’язку
-            <span>Номер телефону / Telegram / Instagram.</span>
-            <input
-              type="text"
-              name="contact"
-              placeholder="Ваш контакт для зв’язку"
-              required
-            />
-          </label>
-
-          <label>
-            3. Чим ви зараз займаєтесь?
-            <span>Ваша професія, сфера діяльності або основна зайнятість.</span>
-            <textarea name="occupation" rows="2"></textarea>
-          </label>
-
-          <label>
-            4. З яким питанням або темою ви хотіли б прийти на індивідуальну
-            сесію?
-            <span
-              >Якщо поки складно сформулювати конкретний запит, просто опишіть,
-              що зараз вас хвилює або яку ситуацію хотілося б обговорити.</span
-            >
-            <textarea name="request" rows="4" required></textarea>
-          </label>
-
-          <label>
-            5. Чи був у вас раніше досвід роботи з коучем?
-            <span>Якщо так, коротко поділіться своїми враженнями.</span>
-            <textarea name="experience" rows="3"></textarea>
-          </label>
-          <label class="session-consent">
-            <input type="checkbox" name="consent" required />
-            <span class="custom-check"></span>
-            <span class="consent-text">
-              Погоджуюся передати ці дані команді Ірини Рязанової для зв'язку
-              щодо сесії. *
-            </span>
-          </label>
-
-          <input
-            type="text"
-            name="website"
-            tabindex="-1"
-            autocomplete="off"
-            style="position: absolute; left: -9999px"
-            aria-hidden="true"
-          />
-          <button type="submit" class="btn btn-gold">Надіслати анкету</button>
-        </form>
-      </div>
-    </div>
 
 
     <div class="modal brunch-video-modal" id="brunch-video-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Відео Winter Rose Brunch & Kino">
@@ -1270,3 +1183,121 @@ class="instagram-project-link">
     </div>
   </body>
 </html>
+<div id="consultation-popup" class="consultation-popup" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="consultation-popup-card">
+    <button type="button" class="consultation-popup-close" aria-label="Закрити">×</button>
+<h2>Не знаєте, з чого почати зміни?</h2>
+<p>Поговоріть з Іриною 30 хвилин безоплатно й визначте перший крок.</p>
+
+<form id="consultation-popup-form">
+  <label>
+    Ваше ім'я
+    <input type="text" name="name" placeholder="Ваше ім'я" required>
+  </label>
+
+  <label>
+    Телефон або Telegram
+    <input type="text" name="contact" placeholder="Телефон або Telegram" required>
+  </label>
+
+  <label class="consultation-popup-consent">
+    <input type="checkbox" name="consent" required>
+    <span>Погоджуюся на обробку даних для зв'язку</span>
+  </label>
+
+  <input type="text" name="website" tabindex="-1"
+    autocomplete="off" aria-hidden="true"
+    style="position:absolute;left:-9999px">
+
+  <button type="submit" class="btn btn-gold">
+    Записатися на консультацію
+  </button>
+
+  <button type="button" class="consultation-popup-dismiss">
+    Поки що просто дивлюся
+  </button>
+  <p class="consultation-popup-status" aria-live="polite"></p>
+</form>
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const HOOK = 'https://hook.eu1.make.com/vfu5rvxc9ycj12xdd9s6gpvd30wdjfte';
+
+    const popup = document.getElementById('consultation-popup');
+    const form = document.getElementById('consultation-popup-form');
+
+    if (!popup || !form) return;
+
+    const closeBtn = popup.querySelector('.consultation-popup-close');
+    const dismissBtn = popup.querySelector('.consultation-popup-dismiss');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const status = form.querySelector('.consultation-popup-status');
+
+    function closePopup() {
+        popup.classList.remove('is-visible');
+        popup.setAttribute('aria-hidden', 'true');
+        sessionStorage.setItem('consultationPopupClosed', 'true');
+    }
+
+    function openPopup() {
+        popup.classList.add('is-visible');
+        popup.setAttribute('aria-hidden', 'false');
+    }
+
+    // Показ через 20 секунд
+    setTimeout(openPopup, 20000);
+
+    if (closeBtn) closeBtn.addEventListener('click', closePopup);
+    if (dismissBtn) dismissBtn.addEventListener('click', closePopup);
+
+    popup.addEventListener('click', function (event) {
+        if (event.target === popup) closePopup();
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && popup.classList.contains('is-visible')) {
+            closePopup();
+        }
+    });
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const website = form.querySelector('[name="website"]');
+        if (website && website.value) return;
+
+        const params = new URLSearchParams();
+        const query = new URLSearchParams(window.location.search);
+
+        params.append('name', form.querySelector('[name="name"]').value.trim());
+        params.append('contact', form.querySelector('[name="contact"]').value.trim());
+ params.append('utm_source', query.get('utm_source') || '');
+params.append('utm_medium', query.get('utm_medium') || '');
+params.append('utm_campaign', query.get('utm_campaign') || '');
+        params.append('utm_content', query.get('utm_content') || '');
+        params.append('page', window.location.href);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Надсилаємо…';
+
+        fetch(HOOK, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: params
+        })
+        .then(function () {
+            if (status) status.textContent = 'Дякуємо! Ваша заявка надіслана.';
+            submitBtn.textContent = 'Надіслано';
+            setTimeout(closePopup, 1800);
+        })
+        .catch(function () {
+            if (status) status.textContent = 'Не вдалося надіслати. Спробуйте ще раз.';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Записатися на консультацію';
+        });
+    });
+});
+</script>

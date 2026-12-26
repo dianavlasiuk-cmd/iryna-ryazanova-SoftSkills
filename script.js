@@ -107,15 +107,13 @@
       openModal(modal);
     }),
   );
-  document
-    .querySelectorAll("[data-close]")
-    .forEach((b) =>
-      b.addEventListener("click", () => {
-        const modal = b.closest(".modal");
-        modal.querySelectorAll("video").forEach((video) => video.pause());
-        closeModal(modal);
-      }),
-    );
+  document.querySelectorAll("[data-close]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const modal = b.closest(".modal");
+      modal.querySelectorAll("video").forEach((video) => video.pause());
+      closeModal(modal);
+    }),
+  );
   document.querySelectorAll(".modal").forEach((m) =>
     m.addEventListener("click", (e) => {
       if (e.target === m) {
@@ -150,7 +148,7 @@
   let resizeTimer;
 
   const isDesktop = () => window.matchMedia("(min-width: 761px)").matches;
-  const visibleCount = () => isDesktop() ? 3 : 1;
+  const visibleCount = () => (isDesktop() ? 3 : 1);
   const maxIndex = () => Math.max(0, cards.length - visibleCount());
 
   function update(nextIndex, animate = true) {
@@ -159,7 +157,10 @@
 
     const firstCard = cards[0];
     const cardWidth = firstCard.getBoundingClientRect().width;
-    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+    const gap =
+      parseFloat(
+        getComputedStyle(track).columnGap || getComputedStyle(track).gap,
+      ) || 0;
     const offset = index * (cardWidth + gap);
 
     track.style.transition = animate
@@ -191,14 +192,22 @@
   next?.addEventListener("click", () => update(index + 1));
 
   let touchStartX = 0;
-  windowEl.addEventListener("touchstart", (event) => {
-    touchStartX = event.touches[0].clientX;
-  }, { passive: true });
+  windowEl.addEventListener(
+    "touchstart",
+    (event) => {
+      touchStartX = event.touches[0].clientX;
+    },
+    { passive: true },
+  );
 
-  windowEl.addEventListener("touchend", (event) => {
-    const delta = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(delta) > 45) update(index + (delta < 0 ? 1 : -1));
-  }, { passive: true });
+  windowEl.addEventListener(
+    "touchend",
+    (event) => {
+      const delta = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(delta) > 45) update(index + (delta < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
 
   window.addEventListener("resize", () => {
     window.clearTimeout(resizeTimer);
@@ -338,7 +347,7 @@ if (sessionForm) {
       email: "",
       occupation: "Реєстрація на Zoom-зустріч",
       topic: "",
-      coach_experience: "" ,
+      coach_experience: "",
       intention: "",
       utm_source: q.get("utm_source") || "",
       utm_medium: q.get("utm_medium") || "",
@@ -348,16 +357,18 @@ if (sessionForm) {
     });
     submit.disabled = true;
     submit.textContent = "Надсилаємо…";
-    fetch(HOOK, { method: "POST", mode: "no-cors", body: data })
-      .finally(() => {
-        form.reset();
-        form.querySelectorAll("label, input[name='website'], button[type='submit']").forEach((el) => {
+    fetch(HOOK, { method: "POST", mode: "no-cors", body: data }).finally(() => {
+      form.reset();
+      form
+        .querySelectorAll("label, input[name='website'], button[type='submit']")
+        .forEach((el) => {
           if (el.matches("label, input")) el.hidden = true;
         });
-        status.textContent = "Дякуємо за реєстрацію! Команда Ірини зв’яжеться з вами та надішле деталі зустрічі.";
-        status.classList.add("is-success");
-        submit.hidden = true;
-      });
+      status.textContent =
+        "Дякуємо за реєстрацію! Ми зв'яжемося з вами найближчим часом, щоб узгодити деталі зустрічі.";
+      status.classList.add("is-success");
+      submit.hidden = true;
+    });
   });
 })();
 
@@ -490,12 +501,13 @@ EXPERIENCE GALLERY — AUTO PHOTO CROSSFADE
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startSlideshow, { once: true });
+    document.addEventListener("DOMContentLoaded", startSlideshow, {
+      once: true,
+    });
   } else {
     startSlideshow();
   }
 })();
-
 
 (() => {
   const openButton = document.querySelector("[data-open-colorbar-video]");
@@ -535,7 +547,6 @@ EXPERIENCE GALLERY — AUTO PHOTO CROSSFADE
   });
 })();
 
-
 (() => {
   const openButton = document.querySelector("[data-open-school-video]");
   const modal = document.querySelector("#school-video-modal");
@@ -568,7 +579,6 @@ EXPERIENCE GALLERY — AUTO PHOTO CROSSFADE
   });
 })();
 
-
 /* WINTER ROSE: autoplay silently in the gallery; open the full clip with sound on tap. */
 (() => {
   const preview = document.querySelector("[data-open-brunch-video]");
@@ -588,12 +598,15 @@ EXPERIENCE GALLERY — AUTO PHOTO CROSSFADE
   attemptPreview();
 
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) attemptPreview();
-        else preview.pause();
-      });
-    }, { threshold: 0.18 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) attemptPreview();
+          else preview.pause();
+        });
+      },
+      { threshold: 0.18 },
+    );
     observer.observe(preview);
   }
 
@@ -606,7 +619,9 @@ EXPERIENCE GALLERY — AUTO PHOTO CROSSFADE
     fullVideo.muted = false;
     fullVideo.volume = 1;
     fullVideo.currentTime = 0;
-    try { await fullVideo.play(); } catch (error) {
+    try {
+      await fullVideo.play();
+    } catch (error) {
       // Controls remain visible if browser playback needs a second tap.
     }
   };
