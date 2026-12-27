@@ -17269,3 +17269,85 @@ MOBILE
 .service-arrow {
   display: none !important;
 }
+/* =================================
+   TESTIMONIALS — MOBILE FIX
+================================= */
+
+@media (max-width: 768px) {
+  .testimonials-section {
+    padding: 65px 20px 55px !important;
+    overflow: hidden !important;
+  }
+
+  .testimonials-heading {
+    width: 100% !important;
+    margin-bottom: 38px !important;
+  }
+
+  .testimonials-heading .testimonials-eyebrow {
+    font-size: 12px !important;
+    letter-spacing: 2px !important;
+  }
+
+  .testimonials-heading h2 {
+    font-size: clamp(30px, 8vw, 38px) !important;
+    line-height: 1.15 !important;
+    margin: 22px 0 !important;
+  }
+
+  .testimonials-heading p {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    max-width: 100% !important;
+  }
+
+  .testimonials-track {
+    display: flex !important;
+    gap: 16px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth !important;
+    padding: 0 0 12px !important;
+    width: 100% !important;
+  }
+
+  .testimonial-card {
+    flex: 0 0 78% !important;
+    width: 78% !important;
+    min-width: 78% !important;
+    max-width: 78% !important;
+    height: 340px !important;
+    min-height: 340px !important;
+    scroll-snap-align: center !important;
+    overflow: hidden !important;
+    border-radius: 3px !important;
+  }
+
+  .testimonial-card img,
+  .testimonial-card video {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    background: #f3f0e8 !important;
+  }
+
+  .testimonial-arrow {
+    display: none !important;
+  }
+
+  .testimonials-track::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .testimonials-track {
+    scrollbar-width: none !important;
+  }
+
+  .testimonial-play {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+}
