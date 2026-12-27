@@ -239,7 +239,6 @@
     const contactInput = form.querySelector("#contact-method");
     const formatSelect = form.querySelector("#topic");
     const priorityInput = form.querySelector("#situation");
-    const goalInput = form.querySelector("#goal");
     const submitBtn = form.querySelector('button[type="submit"]');
 
     const q = new URLSearchParams(location.search);
@@ -253,7 +252,6 @@
       contact: contactInput.value.trim(),
       format: formatSelect.value,
       priority: priorityInput.value.trim(),
-      goal: goalInput.value.trim(),
       utm_source: utm("utm_source"),
       utm_medium: utm("utm_medium"),
       utm_campaign: utm("utm_campaign"),
@@ -365,7 +363,7 @@ if (sessionForm) {
           if (el.matches("label, input")) el.hidden = true;
         });
       status.textContent =
-        "Дякуємо за реєстрацію! Ми зв'яжемося з вами найближчим часом, щоб узгодити деталі зустрічі.";
+        "Дякуємо за реєстрацію! Ми звяжемось з вами найближчим часом, щоб узгодити деталі зустрічі.";
       status.classList.add("is-success");
       submit.hidden = true;
     });
@@ -649,4 +647,136 @@ EXPERIENCE GALLERY — AUTO PHOTO CROSSFADE
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && modal.classList.contains("open")) close();
   });
+})();
+/* =====================================
+TESTIMONIALS — SLIDER + FULL VIEWER
+===================================== */
+
+(() => {
+  function initTestimonials() {
+    const track = document.querySelector(".testimonials-track");
+    const prev = document.querySelector(".testimonial-arrow.prev");
+    const next = document.querySelector(".testimonial-arrow.next");
+
+    const modal = document.getElementById("testimonialLightbox");
+    const modalContent = document.getElementById("testimonialLightboxContent");
+    const closeButton = document.querySelector(".testimonial-close");
+
+    if (!track || !prev || !next || !modal || !modalContent || !closeButton) {
+      console.error("Testimonials: перевір HTML-елементи слайдера.");
+      return;
+    }
+
+    if (track.dataset.initialized === "true") return;
+    track.dataset.initialized = "true";
+
+    // SLIDER
+    function scrollSlider(direction) {
+      const card = track.querySelector(".testimonial-card");
+      if (!card) return;
+
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap) || 0;
+      const step = card.getBoundingClientRect().width + gap;
+
+      track.scrollBy({
+        left: direction * step,
+        behavior: "smooth",
+      });
+    }
+
+    prev.addEventListener("click", (event) => {
+      event.preventDefault();
+      scrollSlider(-1);
+    });
+
+    next.addEventListener("click", (event) => {
+      event.preventDefault();
+      scrollSlider(1);
+    });
+
+    // OPEN IMAGE OR VIDEO
+    function openReview(card) {
+      const src = card.dataset.src;
+      const type = card.dataset.type;
+
+      if (!src) return;
+
+      modalContent.replaceChildren();
+
+      if (type === "video") {
+        const video = document.createElement("video");
+
+        video.setAttribute("controls", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("preload", "auto");
+        video.src = src;
+
+        modalContent.appendChild(video);
+        modal.classList.add("active");
+        modal.removeAttribute("hidden");
+        document.body.style.overflow = "hidden";
+
+        video.play().catch(() => {
+          // Якщо браузер блокує автозапуск,
+          // користувач може натиснути Play.
+        });
+      } else {
+        const image = document.createElement("img");
+
+        image.src = src;
+        image.alt = "Відгук клієнта";
+
+        image.addEventListener("error", () => {
+          console.error("Не вдалося завантажити відгук:", src);
+        });
+
+        modalContent.appendChild(image);
+        modal.classList.add("active");
+        modal.removeAttribute("hidden");
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    track.addEventListener("click", (event) => {
+      const card = event.target.closest(".testimonial-card");
+      if (!card) return;
+
+      openReview(card);
+    });
+
+    // CLOSE
+    function closeReview() {
+      const video = modalContent.querySelector("video");
+
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+
+      modalContent.replaceChildren();
+      modal.classList.remove("active");
+      modal.setAttribute("hidden", "");
+      document.body.style.overflow = "";
+    }
+
+    closeButton.addEventListener("click", closeReview);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeReview();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("active")) {
+        closeReview();
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initTestimonials);
+  } else {
+    initTestimonials();
+  }
 })();
