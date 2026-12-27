@@ -17287,3 +17287,36 @@ MOBILE
 .testimonial-play {
   display: none !important;
 }
+/* Прибрати кнопки поверх відеовідгуків */
+.testimonial-video-card .testimonial-play {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+/* Компактний заголовок відгуків */
+@media (max-width: 768px) {
+  .testimonials-heading {
+    max-width: 100% !important;
+    margin-bottom: 28px !important;
+  }
+
+  .testimonials-heading .testimonials-eyebrow {
+    font-size: 11px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .testimonials-heading h2 {
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    margin: 0 0 12px !important;
+    letter-spacing: -0.7px !important;
+  }
+
+  .testimonials-heading p {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+}
